@@ -14,9 +14,22 @@ public class Lab11_Tests {
     public void test1() {
         Lab11_Thread threadA = new Lab11_Thread("A1", 100);
         Lab11_Thread threadB = new Lab11_Thread("B1", 100);
+        
+        threadA.setData(new ArrayList<>());
 
         threadA.start();
         threadB.start();
+
+        try {
+            threadA.join();
+            threadB.join();
+        } catch (Exception e) {
+            System.out.println("there was something wrong");
+            e.printStackTrace();
+        }
+
+        ArrayList<String> entries = threadA.getData();
+        assertEquals("Threads should have contributed 200 entries", 200, entries.size());
 
     }
 
@@ -25,9 +38,10 @@ public class Lab11_Tests {
     */
     @Test
     public void test2() {
-
         Lab11_Thread threadA = new Lab11_Thread("A2", 500);
         Lab11_Thread threadB = new Lab11_Thread("B2", 500);
+        
+        threadA.setData(new ArrayList<>());
 
         threadA.start();
         threadB.start();
@@ -36,6 +50,13 @@ public class Lab11_Tests {
         } catch (Exception e){
             e.printStackTrace();
         }
+
+        boolean checker = false;
+        int size = threadA.getData().size();
+        if (size >= 10) {
+            checker = true;
+        }
+        assertEquals("There should be at least 10 entries after 500 milliseconds", true, checker);
 
     }
 
@@ -47,6 +68,8 @@ public class Lab11_Tests {
     public void test3() {
         Lab11_Thread threadA = new Lab11_Thread("A3", 10);
         Lab11_Thread threadB = new Lab11_Thread("B3", 10);
+       
+        threadA.setData(new ArrayList<>());
 
         threadA.start();
         
@@ -56,6 +79,17 @@ public class Lab11_Tests {
             e.printStackTrace();
         }
         
+        ArrayList<String> threads = threadA.getData();
+        int a3Count = 0;
+        for (int i = 0; i < threads.size(); i++) {
+            String entry = threads.get(i);
+            if (entry.startsWith("A3") == true) {
+                a3Count++;
+            }
+        }
+
+        assertEquals("ThreadA should add 10 entires before ThreadB starts", 10, a3Count);
+
         threadB.start();
     }
 }
